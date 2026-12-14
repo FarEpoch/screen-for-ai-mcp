@@ -2,6 +2,12 @@
 
 [Screen for AI](https://screenforai.app/) is an MCP server and Android app for putting custom HTML interfaces on physical screens. A compatible AI agent can send a page to a named phone or tablet, leave it running there and later read the choices, measurements or scores that people saved.
 
+## Send HTML to Android and read two taps
+
+[Run the Moon counter](examples/moon-counter/README.md) on an approved Android tablet. The example uses `display_render_html` to send a button that saves a count and records each tap. After two taps, `view_get_events` returned two separate star events. After reopening the page, `view_get_state` returned a count of **2**. A tap alone does not wake an idle chat.
+
+See the [physical Android walkthrough](https://screenforai.app/technology#two-taps) or try a [classroom schedule](https://screenforai.app/classroom-schedule) and a [rummy scorekeeper with house rules](https://screenforai.app/game-night-scorekeeper#rummy).
+
 ## What runs on the screen
 
 The app renders HTML, CSS and JavaScript locally in Android’s Chromium-based WebView. A page can lay out touch controls for the available screen size, animate a change or draw a chart with SVG or canvas. You can deliver a self-contained tool without hosting a website or building an Android app for it. Browser APIs and media formats depend on the installed WebView and the page’s security mode.

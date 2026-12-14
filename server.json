@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.screenforai/screen-for-ai",
-  "description": "Show interactive pages on a spare Android phone or tablet and read back saved answers.",
+  "description": "Send custom HTML to Android phones, tablets and TVs. Read saved button taps and form answers.",
   "title": "Screen for AI",
-  "version": "0.6.1-beta.4",
+  "version": "0.6.1-beta.41",
   "websiteUrl": "https://screenforai.app/setup",
   "icons": [
     {

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon counter</title>
+<style>
+body{margin:0;background:#111936;color:#fff;text-align:center;
+font:600 1.2rem system-ui;display:grid;place-items:center;min-height:100vh}
+small{letter-spacing:.18em;color:#acc4ff}
+output{display:block;font:normal 30vh Georgia;color:#ffdf8a}
+button{border:0;border-radius:4em;background:#b2f6d6;padding:1em 2em;
+font:inherit;color:#132936;cursor:pointer}
+</style>
+<main>
+<small>☾ &nbsp; MOON COUNTER</small>
+<output id="count" aria-live="polite">…</output>
+<button id="tap" disabled>Count a star</button>
+<p id="status" role="status"></p>
+</main>
+<script>
+const tap = document.querySelector('#tap');
+const count = document.querySelector('#count');
+async function start() {
+  await AISurface.ready();
+  let n = (await AISurface.getState('count')) || 0;
+  count.textContent = n;
+  tap.onclick = async () => {
+    tap.disabled = true;
+    try {
+      await AISurface.setState('count', ++n);
+      count.textContent = n;
+      await AISurface.emit('star', { count: n });
+      tap.disabled = false;
+    } catch { warn(); }
+  };
+  await AISurface.signalReady({health:'ok'});
+  tap.disabled = false;
+}
+function warn() {
+  document.querySelector('#status').textContent =
+    'Check saved count and events before continuing.';
+}
+start().catch(warn);
+</script>
+</html>
