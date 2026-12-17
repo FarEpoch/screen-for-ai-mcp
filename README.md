@@ -1,6 +1,6 @@
 # Screen for AI MCP
 
-[Screen for AI](https://screenforai.app/) is an MCP server and Android app for putting custom HTML interfaces on physical screens. A compatible AI agent can send a page to a named phone or tablet, leave it running there and later read the choices, measurements or scores that people saved.
+[Screen for AI](https://screenforai.app/) lets an AI agent send a custom HTML page to an Android phone, tablet or TV and read the choices, measurements or scores people save on it. The Android app is in open beta on Google Play. Phones and tablets need Android 5.0 or later. [Android TV and Google TV devices](https://screenforai.app/setup#tv) need Android 8.0 or later.
 
 ## Send HTML to Android and read two taps
 
@@ -23,9 +23,9 @@ Hosted     AI app ⇄ hosted MCP server ⇄ Android screen
 Local      AI tool and connector on your computer ⇄ Android screen
 ```
 
-Over the internet, the AI app uses the Model Context Protocol (MCP) over Streamable HTTP with OAuth. The phone connects out to the service. After approval, the AI can list its authorized screens, deliver HTML and request saved input from the device. Both links are encrypted in transit. The service processes the page and the requested answers in readable form.
+Over the internet, the AI app uses the Model Context Protocol (MCP) over Streamable HTTP with OAuth. The screen connects out to the service. After approval, the AI can list its authorized screens, deliver HTML and request saved input from the device. Both links are encrypted in transit. The service processes the page and the requested answers in readable form.
 
-On the same Wi-Fi, a compatible local connector can connect directly over encrypted transport with approval on the phone. This path needs no Screen for AI account or hosted service. Cloud-based AI apps use the hosted path even when you open their chat on your home Wi-Fi. [Check direct connection requirements.](https://screenforai.app/setup#same-wifi)
+On the same Wi-Fi, a compatible local connector can connect directly over encrypted transport with approval on the screen. This path needs no Screen for AI account or hosted service. Cloud-based AI apps use the hosted path even when you open their chat on your home Wi-Fi. [Check direct connection requirements.](https://screenforai.app/setup#same-wifi)
 
 For an agent, the basic tool sequence is `devices_list` to find an approved screen, `display_render_html` to deliver the page and `view_get_state` or `view_get_events` to retrieve what the page saved. Check the capabilities reported for the selected screen before requesting an operation.
 
@@ -42,6 +42,12 @@ For an agent, the basic tool sequence is `devices_list` to find an approved scre
 > Use Screen for AI to show a Yes or No question on my Kitchen screen. Ask whether I want coffee.
 
 After you tap an answer, ask your AI what you chose. Replace *Kitchen* with the name you gave your screen.
+
+## Try a TV remote, an edit or a file
+
+- **TV scoreboard.** Ask for a two-team scoreboard with large, focusable buttons that save the score. Use the remote’s arrows to move and OK to score. Ask your AI for the totals. Keep the TV awake with the app open.
+- **Edit a saved page.** Ask “Make the score buttons bigger and keep the scores.” An agent can read the stored page with `page_get` and change it with `page_patch`. Saved answers stay on the device. Save any unfinished input before the page reloads.
+- **Add a file.** Ask for a chart using a small CSV file your AI creates. For a photo, your AI may give you a link to choose it in your browser. The hosted `display_with_files` tool needs an online screen you own and haven’t shared, with web access on. Check [file support and limits](https://screenforai.app/setup#files) for your setup.
 
 ## Registry and support
 
